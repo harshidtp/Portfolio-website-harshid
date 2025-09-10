@@ -1,72 +1,129 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import assets from '../assets/assets'
+import React from "react";
+import { motion } from "framer-motion";
+import assets, { infoList } from "../assets/assets"; // ✅ make sure infoList is exported from assets.js
 
 const AboutSection = () => {
   return (
-    <div id='about' className="flex flex-col md:flex-row items-center md:items-start md:gap-x-10 
-      px-4 sm:px-6 md:px-10 
-      my-10 sm:my-14 md:my-20 lg:my-50 
-      mx-0 sm:mx-6 md:mx-10 lg:mx-50 
-      ml-0 sm:ml-6 md:ml-10 lg:ml-70">
-      
-      {/* Picture on the left (centered on small screens) */}
-      <motion.img
-        src={assets.about_img}
-        alt="WaterCraft Mineral Water"
-        className="w-60 sm:w-1/2 md:w-80 lg:w-90 
-        h-auto mb-6 md:mb-0 
-        rounded-xl shadow-md 
-        mx-auto md:mx-0"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ amount: 0.3 }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-      />
-
-      {/* Text on the right */}
-      <div className="flex-1 
-        mt-6 md:mt-0 
-        md:ml-10 lg:ml-20 
-        text-center md:text-left">
-        
-        <motion.h2
-          className="text-4xl sm:text-3xl md:text-5xl 
-          font-bold 
-          mb-6 sm:mb-8 md:mb-10 
-          text-gray-800 dark:text-white/80"
-          initial={{ opacity: 0, y: 30 }}
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+      id="about"
+      className="w-full py-10 scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-5 lg:px-20">
+        {/* Small heading */}
+        <motion.h4
+          initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ amount: 0.3 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="text-center font-Ovo mb-2 text-lg"
         >
-          Watercraft Mineral Water
+          Introduction
+        </motion.h4>
+
+        {/* Main heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="text-center text-5xl"
+        >
+          About Me
         </motion.h2>
 
-        <motion.p
-          className="text-sm sm:text-base md:text-lg 
-          mb-4 text-gray-700 leading-relaxed dark:text-white/45"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ amount: 0.3 }}
-          transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col lg:flex-row items-center gap-20 my-20"
         >
-          <span className="font-extrabold">WaterCraft Mineral Water</span> 
-          water supply company dedicated to delivering safe, great-tasting packaged drinking water to homes, offices, and businesses across Calicut, Mukkam, and Areekode. From source to seal, every drop passes through multi-stage purification and rigorous quality checks, so you enjoy pure, consistent hydration—every time.
-We’re proudly community-driven: fast deliveries, responsive support, and reliable service schedules that keep your day flowing. With a focus on clean processes and responsible packaging, we aim to keep both our customers and our environment refreshed.
-Whether it’s daily drinking needs, events, or bulk orders, count on Watercraft for purity you can taste and reliability you can trust.
-<br/> 
-<a
-  href="tel:+919037747010"
-  className="inline-block mt-6 px-6 py-3 bg-red-500 text-white font-medium rounded-full shadow-lg hover:bg-red-700 transition duration-300"
->
-  📞 Call: +91 90 3774 7010
-</a>
+          {/* Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            className="w-64 sm:w-80 rounded-3xl"
+          >
+            <img
+              src={assets.about_img} // ✅ ensure this exists
+              alt="user"
+              className="w-full rounded-3xl object-cover"
+              loading="lazy"
+            />
+          </motion.div>
 
-        </motion.p>
+          {/* Text + Info cards */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="flex-1 text-center lg:text-left"
+          >
+            <p className="mb-10 max-w-2xl font-ovo mx-auto lg:mx-0">
+            <span className="font-extrabold text-amber-600">
+                I’m Harshid Thazheparamban,
+              </span>{" "}
+              a creative and self-taught web developer with a strong passion for
+              crafting visually engaging and user-friendly digital experiences.
+              With over two years of freelance experience, I’ve designed and
+              developed responsive websites using WordPress, Figma, HTML, CSS,
+              and JavaScript, while also experimenting with React.js and Next.js
+              to build modern, interactive interfaces. My journey into
+              programming started out of curiosity and has grown into a deep
+              commitment to continuous learning and problem-solving. Holding a
+              Master’s in Marketing Management from the University of Derby and
+              a Bachelor’s in Commerce, I combine technical expertise with a
+              solid understanding of marketing, consumer behaviour, and brand
+              strategy. This unique blend allows me to not only build websites
+              that work seamlessly but also design them to connect meaningfully
+              with audiences.
+            </p>
+
+            {/* Info cards */}
+            <motion.ul
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1 }}
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto lg:mx-0"
+            >
+              {infoList.map(({ icon, iconDark, title, description }, index) => (
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="
+                    border border-gray-200 dark:border-white/25
+                    rounded-xl p-5
+                    bg-white/60 dark:bg-white/5 backdrop-blur
+                    hover:bg-white/80 dark:hover:bg-white/10
+                    hover:-translate-y-[2px] hover:shadow-md
+                    transition duration-300
+                    text-left
+                  "
+                >
+                  <img
+                    src={icon} // ✅ if you need dark mode icons, you can swap with iconDark
+                    alt={title}
+                    className="w-7 h-7"
+                    loading="lazy"
+                  />
+                  <h3 className="mt-3 mb-2 font-semibold text-gray-800 dark:text-white">
+                    {title}
+                  </h3>
+                  <p className="text-sm sm:text-[0.95rem] leading-relaxed text-gray-700 dark:text-white/80">
+                    {description}
+                  </p>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </motion.div>
+        </motion.div>
       </div>
-    </div>
-  )
-}
+    </motion.div>
+  );
+};
 
-export default AboutSection
+export default AboutSection;
+

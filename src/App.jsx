@@ -8,6 +8,7 @@ import AboutSection from "./components/AboutSection.jsx";
 import Products from "./components/Products.jsx";
 import ContactForm from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import TestimonialSection from "./components/Testimonials.jsx";
 
 // If ProductCard isn’t used yet, comment it out to avoid lint errors
 // import ProductCard from "./components/ProductCard.jsx";
@@ -46,7 +47,7 @@ const App = () => {
   <Hero/>
         <AboutSection/>
         <Products/>
-
+<TestimonialSection/>
         <ContactForm/>
         <Footer/>
       </main>
