@@ -19,7 +19,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 const FALLBACK_TESTIMONIALS = [
   {
     name: "Niyas PC",
-    role: "CMO, Verve Co.",
+    role: "Inventory",
     quote:
       "Swapping our static quotes for this carousel lifted our landing page CTR by 18%. Gorgeous and effortless.",
     avatar:
@@ -28,7 +28,7 @@ const FALLBACK_TESTIMONIALS = [
   },
   {
     name: "Water craft",
-    role: "Founder, Glimmer AI",
+    role: "Mineral water company",
     quote:
       "Setup took minutes and the motion feels premium on both desktop and mobile. Exactly what we needed.",
     avatar:
@@ -37,7 +37,7 @@ const FALLBACK_TESTIMONIALS = [
   },
   {
     name: "Jhon Wytowicz",
-    role: "Product Lead, Finch",
+    role: "Herbalist",
     quote:
       "Accessible, fast, and visually clean. Our users actually read the quotes now.",
     avatar:
@@ -45,8 +45,8 @@ const FALLBACK_TESTIMONIALS = [
     rating: 5,
   },
   {
-    name: "Jonas Petrov",
-    role: "CTO, Northwind",
+    name: "Decore Developers",
+    role: "Interior design",
     quote:
       "No flaky carousels here—smooth 60fps and pause on hover just works.",
     avatar:

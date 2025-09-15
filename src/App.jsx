@@ -47,7 +47,7 @@ const App = () => {
   <Hero/>
         <AboutSection/>
         <Products/>
-<TestimonialSection/>
+
         <ContactForm/>
         <Footer/>
       </main>
